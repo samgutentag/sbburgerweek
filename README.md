@@ -8,6 +8,18 @@ An interactive map of all participating restaurants for [Santa Barbara Burger We
 
 ---
 
+## Syncing from Template
+
+This repo pulls shared code updates from [sbfoodweek-template](https://github.com/samgutentag/sbfoodweek-template):
+
+```bash
+git fetch template
+git merge template/main
+# Resolve config.js conflict (keep burger week values), done
+```
+
+---
+
 ## Fork It — Complete Setup Guide
 
 Have a burger week, taco week, coffee week, or any food event in your city? Fork this repo and make it your own. This guide walks you through every step from zero to a fully deployed site.
