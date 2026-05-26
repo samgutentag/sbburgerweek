@@ -1,4 +1,4 @@
-// SB Burger Week 2026 — Map Application
+// Food Week Map — Main Application
 
 (function () {
   "use strict";
@@ -389,11 +389,7 @@
   }
 
   // Dietary tag icon helper
-  var tagDefs = THEME.tagFilters || [
-    { key: "vegetarian", icon: "icon-vegetarian.svg", label: "Vegetarian" },
-    { key: "glutenFree", icon: "icon-gf.svg", label: "Gluten Free" },
-    { key: "hasFries", icon: "icon-fries.svg", label: "Fries" },
-  ];
+  var tagDefs = THEME.tagFilters || [];
 
   function getDietaryIconsHtml(r) {
     var html = "";
@@ -463,7 +459,7 @@
     if (r.menuItems.length > 0)
       r.menuItems.forEach(function (item) {
         popupHtml +=
-          '<p class="popup-burger">' +
+          '<p class="popup-item">' +
           THEME.emoji +
           " " +
           escapeHtml(item.name) +
@@ -563,9 +559,9 @@
       closeButton: false,
     });
 
-    // Show popup and burger overlay on hover
+    // Show popup and emoji overlay on hover
     marker.on("mouseover", function () {
-      showBurgerOverlay([r.lat, r.lng]);
+      showEmojiOverlay([r.lat, r.lng]);
       this.openPopup();
     });
 
@@ -613,33 +609,33 @@
     e.layer.unbindTooltip();
   });
 
-  // ── Burger emoji overlay on selected marker ──
+  // ── Emoji overlay on selected marker ──
 
-  var burgerIcon = L.divIcon({
-    html: '<span class="burger-icon">' + THEME.emoji + "</span>",
-    className: "burger-icon-wrapper",
+  var emojiIcon = L.divIcon({
+    html: '<span class="emoji-icon">' + THEME.emoji + "</span>",
+    className: "emoji-icon-wrapper",
     iconSize: [28, 28],
     iconAnchor: [14, 14],
   });
 
-  // Custom pane so the burger emoji renders above popups
-  map.createPane("burgerOverlay");
-  map.getPane("burgerOverlay").style.zIndex = 750;
+  // Custom pane so the emoji renders above popups
+  map.createPane("emojiOverlay");
+  map.getPane("emojiOverlay").style.zIndex = 750;
 
   var activeOverlay = null;
   var hoverPopupActive = false;
 
-  function showBurgerOverlay(latlng) {
-    removeBurgerOverlay();
+  function showEmojiOverlay(latlng) {
+    removeEmojiOverlay();
     activeOverlay = L.marker(latlng, {
-      icon: burgerIcon,
+      icon: emojiIcon,
       interactive: false,
-      pane: "burgerOverlay",
+      pane: "emojiOverlay",
       zIndexOffset: 10000,
     }).addTo(map);
   }
 
-  function removeBurgerOverlay() {
+  function removeEmojiOverlay() {
     if (activeOverlay) {
       map.removeLayer(activeOverlay);
       activeOverlay = null;
@@ -647,7 +643,7 @@
   }
 
   map.on("popupopen", function (e) {
-    showBurgerOverlay(e.popup.getLatLng());
+    showEmojiOverlay(e.popup.getLatLng());
 
     // Track popup view — distinguish sidebar click vs map interaction
     var popupEl = e.popup.getElement();
@@ -713,7 +709,7 @@
   });
 
   map.on("popupclose", function () {
-    removeBurgerOverlay();
+    removeEmojiOverlay();
     // Clear active highlight
     var items = document.querySelectorAll(".restaurant-item.active");
     items.forEach(function (item) {
@@ -1275,12 +1271,12 @@
       li.appendChild(rightCol);
 
       li.addEventListener("mouseenter", function () {
-        showBurgerOverlay([r.lat, r.lng]);
+        showEmojiOverlay([r.lat, r.lng]);
       });
 
       li.addEventListener("mouseleave", function () {
         if (!marker || !marker.isPopupOpen()) {
-          removeBurgerOverlay();
+          removeEmojiOverlay();
         }
       });
 

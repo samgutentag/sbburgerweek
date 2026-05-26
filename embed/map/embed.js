@@ -1,4 +1,4 @@
-// SB Burger Week 2026 — Embed Map
+// Food Week Map — Embed
 
 (function () {
   "use strict";
@@ -422,7 +422,7 @@
     if (r.menuItems.length > 0)
       r.menuItems.forEach(function (item) {
         popupHtml +=
-          '<p class="popup-burger">' +
+          '<p class="popup-item">' +
           THEME.emoji +
           " " +
           escapeHtml(item.name) +
@@ -521,7 +521,7 @@
     });
 
     marker.on("mouseover", function () {
-      showBurgerOverlay([r.lat, r.lng]);
+      showEmojiOverlay([r.lat, r.lng]);
       this.openPopup();
     });
 
@@ -568,31 +568,31 @@
     e.layer.unbindTooltip();
   });
 
-  // ── Burger emoji overlay ─────────────────────
+  // ── Emoji overlay ─────────────────────
 
-  var burgerIcon = L.divIcon({
-    html: '<span class="burger-icon">' + THEME.emoji + "</span>",
-    className: "burger-icon-wrapper",
+  var emojiIcon = L.divIcon({
+    html: '<span class="emoji-icon">' + THEME.emoji + "</span>",
+    className: "emoji-icon-wrapper",
     iconSize: [28, 28],
     iconAnchor: [14, 14],
   });
 
-  map.createPane("burgerOverlay");
-  map.getPane("burgerOverlay").style.zIndex = 750;
+  map.createPane("emojiOverlay");
+  map.getPane("emojiOverlay").style.zIndex = 750;
 
   var activeOverlay = null;
 
-  function showBurgerOverlay(latlng) {
-    removeBurgerOverlay();
+  function showEmojiOverlay(latlng) {
+    removeEmojiOverlay();
     activeOverlay = L.marker(latlng, {
-      icon: burgerIcon,
+      icon: emojiIcon,
       interactive: false,
-      pane: "burgerOverlay",
+      pane: "emojiOverlay",
       zIndexOffset: 10000,
     }).addTo(map);
   }
 
-  function removeBurgerOverlay() {
+  function removeEmojiOverlay() {
     if (activeOverlay) {
       map.removeLayer(activeOverlay);
       activeOverlay = null;
@@ -600,7 +600,7 @@
   }
 
   map.on("popupopen", function (e) {
-    showBurgerOverlay(e.popup.getLatLng());
+    showEmojiOverlay(e.popup.getLatLng());
 
     // Track popup view
     var popupEl = e.popup.getElement();
@@ -634,7 +634,7 @@
   });
 
   map.on("popupclose", function () {
-    removeBurgerOverlay();
+    removeEmojiOverlay();
   });
 
   // Popup link click handler (delegated) — track directions, website, phone
@@ -1039,12 +1039,12 @@
       li.appendChild(rightCol);
 
       li.addEventListener("mouseenter", function () {
-        showBurgerOverlay([r.lat, r.lng]);
+        showEmojiOverlay([r.lat, r.lng]);
       });
 
       li.addEventListener("mouseleave", function () {
         if (!marker || !marker.isPopupOpen()) {
-          removeBurgerOverlay();
+          removeEmojiOverlay();
         }
       });
 
@@ -1499,7 +1499,7 @@
         '<div style="font-size:0.55rem;color:#aaa;margin-top:2px">Enjoyed the map?</div>' +
         '<div style="font-size:0.55rem;color:#aaa">' +
         THEME.emoji +
-        " " + (THEME.venmoNote || "Buy me a burger?") + "</div>" +
+        " " + (THEME.venmoNote || "Enjoyed the map?") + "</div>" +
         "</div>";
     }
 

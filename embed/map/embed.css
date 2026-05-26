@@ -1,4 +1,4 @@
-/* SB Burger Week 2026 — Embed Styles */
+/* Food Week Map — Embed Styles */
 
 * {
   margin: 0;
@@ -821,7 +821,7 @@ body {
   margin-bottom: 2px;
 }
 
-.popup-content .popup-burger {
+.popup-content .popup-item {
   font-weight: 600;
   color: var(--dark);
   margin-bottom: 2px;
@@ -1129,14 +1129,14 @@ body {
   flex-shrink: 0;
 }
 
-/* ── Burger overlay ────────────────────────── */
+/* ── Emoji overlay ────────────────────────── */
 
-.burger-icon-wrapper {
+.emoji-icon-wrapper {
   background: none !important;
   border: none !important;
 }
 
-.burger-icon {
+.emoji-icon {
   font-size: 24px;
   line-height: 1;
   filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.4));
